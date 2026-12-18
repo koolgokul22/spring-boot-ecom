@@ -20,10 +20,12 @@ import org.springframework.transaction.annotation.Transactional;
 import com.jayway.jsonpath.JsonPath;
 
 /**
- * Runs the real app against the in-memory H2 database seeded from data.sql.
+ * Runs the real app against an in-memory H2 database seeded from data.sql.
+ * It gets its own database name: other test classes start their own Spring
+ * context in the same JVM, and sharing "ecom" would run data.sql twice.
  * Each test rolls back, so the 10 seeded products are always there.
  */
-@SpringBootTest
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:ecom-product-controller-test")
 @AutoConfigureMockMvc
 @Transactional
 class ProductControllerTest {
