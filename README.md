@@ -2,6 +2,7 @@
 
 **A REST API for an e-commerce product catalog built with Spring Boot 3, Java 21 and Spring Data JPA: list, search and add products, with image upload and retrieval.**
 
+[![CI](https://github.com/koolgokul22/spring-boot-ecom/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/koolgokul22/spring-boot-ecom/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?logo=springboot&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white)
@@ -48,6 +49,14 @@ cd spring-boot-ecom
 
 The API runs on `http://localhost:8080`.
 
+## Tests
+
+```bash
+./mvnw test                     # Windows: mvnw.cmd test
+```
+
+MockMvc tests run the real API against the seeded H2 database, and Mockito tests cover `ProductService`. GitHub Actions runs them on every push and pull request.
+
 ## Project structure
 
 ```
@@ -65,6 +74,5 @@ src/main/resources/
 
 - Finish the update endpoint (`PUT /api/products/{id}`) and add delete
 - Validation and global exception handling with `@ControllerAdvice`
-- Unit and integration tests
 - Switch to PostgreSQL or MySQL with profiles
 - OpenAPI docs with springdoc
