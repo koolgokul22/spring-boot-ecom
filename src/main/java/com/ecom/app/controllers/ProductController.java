@@ -40,8 +40,11 @@ public class ProductController {
 
 	@GetMapping("/products/{id}")
 	public ResponseEntity<Product> getProductById(@PathVariable("id") int id) {
-		var product = new ResponseEntity<>(_productService.getProductById(id), HttpStatus.OK);
-		return product;
+		var product = _productService.getProductById(id);
+		if (product == null) {
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+		return new ResponseEntity<>(product, HttpStatus.OK);
 	}
 
 	@PostMapping("/products")
@@ -59,6 +62,9 @@ public class ProductController {
 	@GetMapping("/products/{id}/image")
 	public ResponseEntity<byte[]> getProductImage(@PathVariable int id) {
 		var product = _productService.getProductImage(id);
+		if (product == null || product.getImageData() == null || product.getImageType() == null) {
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
 		byte[] imageData = product.getImageData();
 
 		return ResponseEntity.ok().contentType(MediaType.valueOf(product.getImageType())).body(imageData);

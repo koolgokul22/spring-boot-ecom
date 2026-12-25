@@ -35,7 +35,7 @@ public class ProductService {
 	}
 
 	public Product getProductImage(int id) {
-		return _productRepo.findById(id).orElse(new Product());
+		return _productRepo.findById(id).orElse(null);
 	}
 
 	public Product updateProduct(int id, Product p, MultipartFile imageFile) {
