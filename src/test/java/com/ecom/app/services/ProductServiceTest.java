@@ -34,6 +34,7 @@ class ProductServiceTest {
 
 		Product saved = productService.addProduct(new Product(), image);
 
+		assertThat(saved.getImageName()).isEqualTo("lamp.jpg");
 		assertThat(saved.getImageType()).isEqualTo("image/jpeg");
 		assertThat(saved.getImageData()).containsExactly(9, 8, 7);
 		verify(productRepo).save(saved);
