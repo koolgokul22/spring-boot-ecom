@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -71,14 +70,16 @@ public class ProductController {
 	}
 
 	@PutMapping("/products/{id}")
-	public ResponseEntity<String> updateProduct(@PathVariable int id, @RequestBody Product p,
-			@RequestPart MultipartFile imageFile) {
-		var product = _productService.updateProduct(id, p, imageFile);
-		if (product != null) {
-
-			return new ResponseEntity<>(HttpStatus.OK);
-		} else {
-			return new ResponseEntity<String>("no product", HttpStatus.INTERNAL_SERVER_ERROR);
+	public ResponseEntity<?> updateProduct(@PathVariable int id, @RequestPart Product product,
+			@RequestPart(required = false) MultipartFile imageFile) {
+		try {
+			var updated = _productService.updateProduct(id, product, imageFile);
+			if (updated == null) {
+				return new ResponseEntity<>("Product not found", HttpStatus.NOT_FOUND);
+			}
+			return new ResponseEntity<>(updated, HttpStatus.OK);
+		} catch (Exception e) {
+			return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 	
