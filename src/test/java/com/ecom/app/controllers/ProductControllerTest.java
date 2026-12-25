@@ -73,6 +73,7 @@ class ProductControllerTest {
 		MvcResult created = mockMvc.perform(multipart("/api/products").file(product).file(image))
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.name").value("Test Mug"))
+				.andExpect(jsonPath("$.imageName").value("mug.png"))
 				.andExpect(jsonPath("$.imageType").value(MediaType.IMAGE_PNG_VALUE))
 				.andReturn();
 
