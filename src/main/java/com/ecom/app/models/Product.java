@@ -1,7 +1,7 @@
 package com.ecom.app.models;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Entity;
@@ -31,8 +31,8 @@ public class Product {
 	private String category;
 	private String description;
 	private String brand;
-	@JsonFormat(pattern = "dd-mm-yyyy")
-	private Date releaseDate;
+	@JsonFormat(pattern = "dd-MM-yyyy")
+	private LocalDate releaseDate;
 	private int quantity;
 	private boolean available;
 	

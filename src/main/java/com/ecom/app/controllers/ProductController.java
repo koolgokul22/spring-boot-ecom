@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
@@ -40,8 +39,11 @@ public class ProductController {
 
 	@GetMapping("/products/{id}")
 	public ResponseEntity<Product> getProductById(@PathVariable("id") int id) {
-		var product = new ResponseEntity<>(_productService.getProductById(id), HttpStatus.OK);
-		return product;
+		var product = _productService.getProductById(id);
+		if (product == null) {
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+		return new ResponseEntity<>(product, HttpStatus.OK);
 	}
 
 	@PostMapping("/products")
@@ -59,20 +61,25 @@ public class ProductController {
 	@GetMapping("/products/{id}/image")
 	public ResponseEntity<byte[]> getProductImage(@PathVariable int id) {
 		var product = _productService.getProductImage(id);
+		if (product == null || product.getImageData() == null || product.getImageType() == null) {
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
 		byte[] imageData = product.getImageData();
 
 		return ResponseEntity.ok().contentType(MediaType.valueOf(product.getImageType())).body(imageData);
 	}
 
 	@PutMapping("/products/{id}")
-	public ResponseEntity<String> updateProduct(@PathVariable int id, @RequestBody Product p,
-			@RequestPart MultipartFile imageFile) {
-		var product = _productService.updateProduct(id, p, imageFile);
-		if (product != null) {
-
-			return new ResponseEntity<>(HttpStatus.OK);
-		} else {
-			return new ResponseEntity<String>("no product", HttpStatus.INTERNAL_SERVER_ERROR);
+	public ResponseEntity<?> updateProduct(@PathVariable int id, @RequestPart Product product,
+			@RequestPart(required = false) MultipartFile imageFile) {
+		try {
+			var updated = _productService.updateProduct(id, product, imageFile);
+			if (updated == null) {
+				return new ResponseEntity<>("Product not found", HttpStatus.NOT_FOUND);
+			}
+			return new ResponseEntity<>(updated, HttpStatus.OK);
+		} catch (Exception e) {
+			return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 	

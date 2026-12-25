@@ -12,6 +12,6 @@ import com.ecom.app.models.Product;
 public interface ProductRepo extends JpaRepository<Product, Integer> {
 
 	@Query("SELECT p FROM Product p WHERE "
-			+ "LOWER (p.name) LIKE CONCAT( '%', :keyword, '%')")
+			+ "LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
 	List<Product> searchProducts(String keyword);
 }

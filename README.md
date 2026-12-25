@@ -36,6 +36,7 @@ flowchart LR
 | `GET` | `/api/products/search?keyword=...` | Search products |
 | `POST` | `/api/products` | Add a product (multipart: `product` JSON + `imageFile`) |
 | `GET` | `/api/products/{id}/image` | Get a product's image |
+| `PUT` | `/api/products/{id}` | Update a product (multipart: `product` JSON, optional `imageFile`) |
 
 ## Getting started
 
@@ -72,7 +73,7 @@ src/main/resources/
 
 ## Roadmap
 
-- Finish the update endpoint (`PUT /api/products/{id}`) and add delete
+- Add a delete endpoint
 - Validation and global exception handling with `@ControllerAdvice`
 - Switch to PostgreSQL or MySQL with profiles
 - OpenAPI docs with springdoc

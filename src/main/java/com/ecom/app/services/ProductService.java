@@ -35,13 +35,32 @@ public class ProductService {
 	}
 
 	public Product getProductImage(int id) {
-		return _productRepo.findById(id).orElse(new Product());
+		return _productRepo.findById(id).orElse(null);
 	}
 
-	public Product updateProduct(int id, Product p, MultipartFile imageFile) {
-		//todo
-		return new Product();
-		
+	/**
+	 * Replaces the product's details with those in p. The image changes only
+	 * when a new, non-empty file is sent. Returns null if no product has this id.
+	 */
+	public Product updateProduct(int id, Product p, MultipartFile imageFile) throws IOException {
+		var existing = _productRepo.findById(id).orElse(null);
+		if (existing == null) {
+			return null;
+		}
+		existing.setName(p.getName());
+		existing.setPrice(p.getPrice());
+		existing.setCategory(p.getCategory());
+		existing.setDescription(p.getDescription());
+		existing.setBrand(p.getBrand());
+		existing.setReleaseDate(p.getReleaseDate());
+		existing.setQuantity(p.getQuantity());
+		existing.setAvailable(p.isAvailable());
+		if (imageFile != null && !imageFile.isEmpty()) {
+			existing.setImageName(imageFile.getOriginalFilename());
+			existing.setImageType(imageFile.getContentType());
+			existing.setImageData(imageFile.getBytes());
+		}
+		return _productRepo.save(existing);
 	}
 
 	public List<Product> searchProducts(String keyword) {
